@@ -1,6 +1,7 @@
 
 package com.inaciodec.todo_backend.service;
 
+import com.inaciodec.todo_backend.exception.RecursoNaoEncontradoException;
 import com.inaciodec.todo_backend.model.Tarefa;
 import com.inaciodec.todo_backend.repository.TarefaRepository;
 import org.springframework.stereotype.Service;
@@ -25,7 +26,8 @@ public class TarefaService {
     }
 
     public Tarefa buscarPorId(Long id) {
-        return repository.findById(id).orElseThrow(() -> new RuntimeException("Tarefa não encontrada"));
+        return repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Tarefa não encontrada"));
     }
 
     public Tarefa atualizar(Long id, Tarefa tarefaAtualizada) {
@@ -40,6 +42,7 @@ public class TarefaService {
     }
 
     public void deletar(Long id) {
+        buscarPorId(id);
         repository.deleteById(id);
     }
 }

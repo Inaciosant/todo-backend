@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalhojava spring - API Documentation</title>
+    <style>
+        body { margin: 0; padding: 0; }
+        #opencollection-container { width: 100vw; height: 100vh; }
+    </style>
+    <link rel="stylesheet" href="https://cdn.opencollection.com/docs.css">
+    <script src="https://cdn.opencollection.com/docs.js"></script>
+</head>
+<body>
+    <div id="opencollection-container"></div>
+    <script>
+        const collectionData = "opencollection: 1.0.0\ninfo:\n  name: Trabalhojava spring\nconfig:\n  proxy:\n    inherit: true\n    config:\n      protocol: http\n      hostname: ''\n      port: ''\n      auth:\n        username: ''\n        password: ''\n      bypassProxy: ''\n  environments:\n    - name: TrabalhojaVA\n      variables:\n        - name: URL\n          value: localhost:8080/\nitems:\n  - info:\n      name: GetTarefas\n      type: http\n      seq: 1\n    http:\n      method: GET\n      url: http://localhost:8080/tarefas\n      auth: inherit\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\n  - info:\n      name: Criar Tarefas\n      type: http\n      seq: 2\n    http:\n      method: POST\n      url: http://localhost:8080/tarefas\n      body:\n        type: json\n        data: |-\n          {\n          \"nome\": \"Planejar entrega do projeto1\",\n          \"descricao\": \"Organizar backlog, revisar requisitos e definir prioridade\",\n          \"status\": \"PENDENTE\",\n          \"observacoes\": \"Reuniao com equipe marcada para segunda-feira\"\n          }\n      auth: inherit\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\n  - info:\n      name: Editar tarefa\n      type: http\n      seq: 3\n    http:\n      method: PUT\n      url: http://localhost:8080/tarefas/1\n      body:\n        type: json\n        data: |-\n          {\n            \"nome\": \"Teste atualizado\",\n            \"descricao\": \"Primeira tarefa atualizada\",\n            \"status\": \"CONCLUIDA\",\n            \"observacoes\": \"Concluida antes do prazo\"\n          }\n      auth: inherit\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\n  - info:\n      name: Deletar Tarefa\n      type: http\n      seq: 4\n    http:\n      method: DELETE\n      url: http://localhost:8080/tarefas/1\n      auth: inherit\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\nbundled: true\nextensions:\n  bruno:\n    ignore:\n      - node_modules\n      - .git\n    exportedAt: '2026-04-20T00:56:03.323Z'\n    exportedUsing: Bruno/3.2.2\n";
+        new window.OpenCollection({
+            target: document.getElementById('opencollection-container'),
+            opencollection: collectionData,
+            theme: 'light'
+        });
+    </script>
+</body>
+</html>
