@@ -111,10 +111,15 @@ public class TarefaServiceTest {
 
     @Test
     void deveDeletarTarefaComSucesso() {
+        Tarefa tarefa = new Tarefa();
+        tarefa.setId(3L);
+
+        when(repository.findById(3L)).thenReturn(Optional.of(tarefa));
         doNothing().when(repository).deleteById(3L);
 
         service.deletar(3L);
 
+        verify(repository, times(1)).findById(3L);
         verify(repository, times(1)).deleteById(3L);
     }
 }
